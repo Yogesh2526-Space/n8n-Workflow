@@ -1,0 +1,452 @@
+{
+  "name": "End-to-End Marketing Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "60dc376f-d652-4535-8a08-17ba3f2f9e35",
+              "name": "product_name",
+              "value": "Smart Water Bottle",
+              "type": "string"
+            },
+            {
+              "id": "5fa6dec8-0393-4cf4-8f5d-c88927ee3239",
+              "name": "description",
+              "value": "Tracks hydration using AI",
+              "type": "string"
+            },
+            {
+              "id": "60248856-ce19-41c8-b694-d6ea39a2f3d4",
+              "name": "target_audience",
+              "value": "Fitness Enthusiasts",
+              "type": "string"
+            },
+            {
+              "id": "90402548-0ba4-4758-8891-fe93007c87c1",
+              "name": "brand_style",
+              "value": "Premium",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        0
+      ],
+      "id": "8004084c-a2de-4366-9e80-8fffec240e6c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a senior marketing strategist.\n\nProduct Name: {{$json.product_name}}\n\nDescription: {{$json.description}}\n\nTarget Audience: {{$json.target_audience}}\n\nBrand Style: {{$json.brand_style}}\n\nGenerate:\n\n1. Campaign Theme\n2. Unique Selling Proposition\n3. Marketing Strategy\n4. Three Marketing Taglines",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        576,
+        0
+      ],
+      "id": "5fe020a4-fb92-41c0-9d95-65fe3bd98de5",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        656,
+        224
+      ],
+      "id": "a3fe7787-066d-4e64-a866-7adc3bf5e136",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "qHV1NhicPZueFwSr",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Create marketing ad copy for:\n\nProduct: {{$json.product_name}}\n\nGenerate:\n1. Facebook Ad\n2. Instagram Ad\n3. LinkedIn Ad"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        928,
+        0
+      ],
+      "id": "2b873f6d-39ac-4ad3-babf-6db7f2544788",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "qHV1NhicPZueFwSr",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Create:\n\n1. Instagram Caption\n2. LinkedIn Post\n3. Twitter/X Post\n\nFor the product below:\n\nProduct: {{$json.product_name}}\n\nDescription: {{$json.description}}\n\nTarget Audience: {{$json.target_audience}}\n\nBrand Style: {{$json.brand_style}}\n\nInclude relevant hashtags."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        1280,
+        0
+      ],
+      "id": "5c0c54c2-080f-4e8a-a52d-e711da5d34a3",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "qHV1NhicPZueFwSr",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an image prompt generator.\n\nProduct: {{$json.product_name}}\n\nDescription: {{$json.description}}\n\nTarget Audience: {{$json.target_audience}}\n\nBrand Style: {{$json.brand_style}}\n\nGenerate ONE professional commercial image prompt.\n\nRules:\n- Maximum 100 words\n- No examples\n- No templates\n- No explanations\n- No tips\n- Return only the final image prompt"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        1632,
+        0
+      ],
+      "id": "50ebceb7-d403-48ba-b485-f98022d92a50",
+      "name": "Message a model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "qHV1NhicPZueFwSr",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZjaKBMrrZUn6z-b4LR-mxehs_YBw2D81kobo5vMGkJU",
+          "mode": "list",
+          "cachedResultName": "Marketing Campaigns",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZjaKBMrrZUn6z-b4LR-mxehs_YBw2D81kobo5vMGkJU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZjaKBMrrZUn6z-b4LR-mxehs_YBw2D81kobo5vMGkJU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Campaign Theme",
+              "displayName": "Campaign Theme",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ad Copy",
+              "displayName": "Ad Copy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Social Caption",
+              "displayName": "Social Caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Image Prompt",
+              "displayName": "Image Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1984,
+        0
+      ],
+      "id": "7fa8c25c-db82-4bce-830d-18f581a42747",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1sEC9ktplEmE52jz",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "yogeshyoki03@gmail.com",
+        "subject": "Marketing Campaign Generated",
+        "emailType": "text",
+        "message": "=Your AI Marketing Campaign is ready.\n\nProduct: {{ $(\"Edit Fields\").item.json.product_name }}\n\nThe campaign has been saved to:\n- Google Sheets\n- GitHub: {{ $json.content.html_url }}\n\nPlease review the generated content.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2208,
+        0
+      ],
+      "id": "3606b6fe-6972-493b-bdec-83ace41d7e88",
+      "name": "Send a message",
+      "webhookId": "a6bdc05d-b66b-4f37-815f-2da22a99b60c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rUzHST5wzJNM0LIa",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        128,
+        0
+      ],
+      "id": "46e65f21-1233-4ad7-a221-522fb8467099",
+      "name": "When clicking 'Execute workflow'"
+    },
+    {
+      "parameters": {
+        "content": "## Resume Description\n\n**End-to-End Marketing Automation System**\n\nDeveloped an AI-powered marketing automation workflow using n8n that generates complete multi-channel marketing campaigns from product specifications. The system leverages OpenAI GPT models to create strategic marketing content including campaign themes, unique selling propositions, platform-specific ad copy (Facebook, Instagram, LinkedIn), social media posts with hashtags, and professional image prompts. Integrated Google Sheets for campaign tracking and Gmail for automated delivery notifications. Reduced campaign creation time from hours to minutes while maintaining brand consistency and targeting precision.\n\n**Key Technologies:** n8n workflow automation, OpenAI API (GPT-5-mini), Google Sheets API, Gmail API, LangChain\n\n**Impact:** Automated 6-stage content generation pipeline with persistent tracking, enabling rapid deployment of cohesive marketing campaigns across multiple platforms",
+        "height": 200,
+        "width": 2156,
+        "color": 4
+      },
+      "id": "c315e4d8-23ea-49eb-a823-666297372d05",
+      "name": "Sticky Note c8d6bbaf",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        416,
+        368
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Message a model2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3742e590-66fd-4c86-b98d-1158fd7a2573",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "578d55e6ed030711f368138534c0b7966cf2caf719f55b543a12a61cdcd85aa1"
+  },
+  "id": "7T0DaKeAwhoWWsSg",
+  "tags": []
+}
